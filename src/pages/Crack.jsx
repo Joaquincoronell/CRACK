@@ -14,6 +14,11 @@ export default function Crack() {
   useEffect(() => { document.title = 'CRACK — Subastas futboleras a ciegas'; document.documentElement.lang = 'es-AR'; }, []);
   const playing = !!c.game && !c.home;
   useEffect(() => {
+    const guide = document.getElementById('crack-guide');
+    if (guide) guide.hidden = playing;
+    return () => { if (guide) guide.hidden = false; };
+  }, [playing]);
+  useEffect(() => {
     const g = c.game;
     if (!g || c.home || g.phase !== 'auction' || !g.teams[g.auction.turn]?.bot) return;
     const timer = setTimeout(() => c.dispatch(botMove(g)), 1400);
