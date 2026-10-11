@@ -46,7 +46,7 @@ const phrases = ['El representante todavía no puede creer lo que pagaste.', 'Po
 // en partidas ya guardadas de versiones anteriores.
 const RETIRED_IDS = new Set([101, 108, 124]);
 let nextId = 1;
-export const CATALOG = groups
+const ALL_PLAYERS = groups
   .flatMap(([position, list]) => list.map(([name, rating, extra]) => ({ name, rating, position, ...extra })))
   .map((p, i) => {
     while (RETIRED_IDS.has(nextId)) nextId += 1;
@@ -54,5 +54,7 @@ export const CATALOG = groups
     nextId += 1;
     return player;
   });
-const CATALOG_BY_ID = new Map(CATALOG.map(player => [player.id, player]));
+// Keep legacy lookups valid for saved squads, but exclude removed players from new games and the album.
+export const CATALOG = ALL_PLAYERS.filter(player => player.id !== 102);
+const CATALOG_BY_ID = new Map(ALL_PLAYERS.map(player => [player.id, player]));
 export const byId = id => CATALOG_BY_ID.get(id);
