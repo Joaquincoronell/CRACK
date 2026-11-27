@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Practicá una subasta y explorá las cartas | CRACK</title>
+  <meta name="description" content="Probá una puja a ciegas con dinero ficticio y explorá las cartas del juego de fútbol CRACK por posición y media.">
+  <link rel="canonical" href="https://crackfutbol.com/entrenamiento/">
+  <link rel="stylesheet" href="/content.css">
+  <link rel="icon" href="/icons/icon.svg">
+</head>
+<body class="reading-page">
+<main class="editorial">
+  <nav aria-label="Navegación"><a href="/">Volver al juego</a><a href="#catalogo">Ver cartas</a><a href="/como-jugar/">Reglas completas</a></nav>
+  <h1>Entrená tu próxima oferta</h1>
+  <p>Tenés 30M ficticios y tres puestos por cubrir. El rival ya puso 10M por una carta oculta. Podés subir a 12M o dejar que se la lleve. En esta ronda de práctica el rival mantiene su oferta. El resultado no modifica tu partida.</p>
+  <section class="reading-example" aria-labelledby="round-title">
+    <h2 id="round-title">Una puja a ciegas</h2>
+    <div id="round" hidden>
+      <p id="clue"></p>
+      <div id="actions"><button id="buy">Ofertar 12M</button> <button id="pass">Pasar</button></div>
+      <p id="result" role="status"></p>
+      <button id="again" hidden>Practicar con otra carta</button>
+    </div>
+    <noscript><p>Al ofertar 12M te quedarían 18M para dos fichajes. Al pasar, conservarías 30M para tres. Activá JavaScript para revelar la carta y practicar otra ronda.</p></noscript>
+  </section>
+  <h2 id="catalogo">Catálogo de cartas</h2>
+  <p>Elegí un puesto para ver las cartas de mayor a menor media. En una subasta a ciegas, el rango te muestra cuánto puede variar lo que comprás por el mismo precio. Las medias son las que usa CRACK para clasificar los planteles.</p>
+  <!--crack-catalog-->
+  <p><a class="reading-button" href="/#crear-partida">Armar mi equipo</a></p>
+</main>
+<script type="module" src="./practice.js"></script>
+</body>
+</html>
